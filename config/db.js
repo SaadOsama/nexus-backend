@@ -11,7 +11,7 @@ const db = mysql.createPool({
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
-  ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : false
+  ssl: /tidbcloud\.com/.test(process.env.DB_HOST || '') || process.env.DB_SSL === 'true' ? { minVersion: 'TLSv1.2', rejectUnauthorized: true } : false
 });
 
 // ---- Auto schema check for projects table (runs once on startup) ----

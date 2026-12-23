@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const cors = require('cors');
 const http = require('http');
 const { Server } = require('socket.io');
@@ -31,6 +31,7 @@ const FRONTEND_URL = (
 const allowedOrigins = [
   'http://localhost:5173',
   'https://nexus-frontend-matz4.vercel.app',
+  'https://nexus-frontend-wine-two.vercel.app',
   'http://localhost:5174',
   'http://127.0.0.1:5173',
   'http://127.0.0.1:5174',
@@ -42,7 +43,7 @@ const corsOptions = {
     if (!origin || allowedOrigins.includes(origin)) {
       return callback(null, true);
     }
-    return callback(null, true);
+    return callback(null, false);
   },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
@@ -266,7 +267,7 @@ io.on('connection', (socket) => {
 });
 
 // Export Express App (Useful for serverless / Vercel context)
-module.exports = app;
+// module.exports = server;
 
 // Start HTTP Server on dynamic port for Railway & Local Environments
 const PORT = process.env.PORT || 5000;
